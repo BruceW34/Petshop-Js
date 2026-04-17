@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ürünler - PetShop</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- Header/Navbar -->
+    <header class="header">
+        <div class="container">
+            <div class="navbar">
+                <div class="logo">
+                    <h1>🐾 PetShop</h1>
+                </div>
+                <nav class="menu">
+                    <a href="../index.html">Ana Sayfa</a>
+                    <a href="products.html">Ürünler</a>
+                    <a href="about.html">Hakkımızda</a>
+                    <a href="contact.html">İletişim</a>
+                </nav>
+                <div class="cart-icon">
+                    <a href="cart.html">🛒 Sepet (<span id="cart-count">0</span>)</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Products Section -->
+    <section class="featured">
+        <div class="container">
+            <h2>Tüm Ürünler</h2>
+            
+            <!-- Filter -->
+            <div style="text-align: center; margin-bottom: 40px;">
+                <button class="btn btn-primary" onclick="filterProducts('all')">Tüm Ürünler</button>
+                <button class="btn btn-secondary" onclick="filterProducts('dog')">🐕 Köpek</button>
+                <button class="btn btn-secondary" onclick="filterProducts('cat')">🐱 Kedi</button>
+                <button class="btn btn-secondary" onclick="filterProducts('fish')">🐠 Balık</button>
+                <button class="btn btn-secondary" onclick="filterProducts('bird')">🦜 Kuş</button>
+            </div>
+
+            <div class="products-grid" id="all-products">
+                <!-- JavaScript tarafından doldurulacak -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h4>İletişim</h4>
+                    <p>Tel: 0212 XXX XX XX</p>
+                    <p>Email: info@petshop.com</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Hızlı Linkler</h4>
+                    <ul>
+                        <li><a href="about.html">Hakkımızda</a></li>
+                        <li><a href="contact.html">İletişim</a></li>
+                        <li><a href="#">Gizlilik Politikası</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Ödeme Yöntemleri</h4>
+                    <p>Kredi Kartı, Banka Transferi, Hozpay</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Sosyal Medya</h4>
+                    <p>Facebook | Instagram | Twitter</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 PetShop. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartCount();
+            displayProducts(allProducts, document.getElementById('all-products'));
+        });
+
+        function filterProducts(category) {
+            const filtered = category === 'all' 
+                ? allProducts 
+                : allProducts.filter(p => p.category === category);
+            
+            displayProducts(filtered, document.getElementById('all-products'));
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ödeme - PetShop</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .checkout-section {
+            padding: 40px 20px;
+            background-color: white;
+            min-height: 600px;
+        }
+
+        .checkout-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .checkout-form {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+        }
+
+        .form-section {
+            background-color: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        .form-section h3 {
+            margin-bottom: 20px;
+            color: var(--dark-color);
+            font-size: 1.3rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 5px rgba(255,107,107,0.3);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .payment-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .payment-method {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .payment-method:hover {
+            border-color: var(--primary-color);
+            background-color: #f0f0f0;
+        }
+
+        .payment-method input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            margin-right: 15px;
+        }
+
+        .payment-method.selected {
+            border-color: var(--primary-color);
+            background-color: #FFF5F5;
+        }
+
+        .order-summary {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            height: fit-content;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .order-summary h3 {
+            margin-bottom: 20px;
+            color: var(--dark-color);
+            font-size: 1.3rem;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .summary-row:last-of-type {
+            border-bottom: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: #E55039;
+        }
+
+        .submit-btn:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+
+        .back-to-cart {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .back-to-cart:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .checkout-form {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header/Navbar -->
+    <header class="header">
+        <div class="container">
+            <div class="navbar">
+                <div class="logo">
+                    <h1>🐾 PetShop</h1>
+                </div>
+                <nav class="menu">
+                    <a href="../index.html">Ana Sayfa</a>
+                    <a href="products.html">Ürünler</a>
+                    <a href="about.html">Hakkımızda</a>
+                    <a href="contact.html">İletişim</a>
+                </nav>
+                <div class="cart-icon">
+                    <a href="cart.html">🛒 Sepet (<span id="cart-count">0</span>)</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Checkout Section -->
+    <section class="checkout-section">
+        <div class="checkout-container">
+            <a href="cart.html" class="back-to-cart">← Sepete Dön</a>
+            <h2>Ödeme Sayfası</h2>
+
+            <form class="checkout-form" onsubmit="submitOrder(event)">
+                <div>
+                    <!-- Kişisel Bilgiler -->
+                    <div class="form-section">
+                        <h3>Kişisel Bilgiler</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">Adı *</label>
+                                <input type="text" id="firstName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Soyadı *</label>
+                                <input type="text" id="lastName" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">E-posta *</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Telefon *</label>
+                            <input type="tel" id="phone" required>
+                        </div>
+                    </div>
+
+                    <!-- Teslimat Adresi -->
+                    <div class="form-section">
+                        <h3>Teslimat Adresi</h3>
+                        <div class="form-group">
+                            <label for="address">Adres *</label>
+                            <input type="text" id="address" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="city">Şehir *</label>
+                                <input type="text" id="city" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="district">İlçe *</label>
+                                <input type="text" id="district" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="postalCode">Posta Kodu *</label>
+                                <input type="text" id="postalCode" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="country">Ülke *</label>
+                                <input type="text" id="country" value="Türkiye" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ödeme Yöntemi -->
+                    <div class="form-section">
+                        <h3>Ödeme Yöntemi</h3>
+                        <div class="payment-methods">
+                            <label class="payment-method selected">
+                                <input type="radio" name="payment" value="credit-card" checked>
+                                <span>💳 Kredi Kartı</span>
+                            </label>
+                            <label class="payment-method">
+                                <input type="radio" name="payment" value="bank-transfer">
+                                <span>🏦 Banka Transferi</span>
+                            </label>
+                            <label class="payment-method">
+                                <input type="radio" name="payment" value="cash-on-delivery">
+                                <span>🚚 Kapıda Ödeme</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Kredi Kartı Bilgileri -->
+                    <div class="form-section" id="card-details">
+                        <h3>Kredi Kartı Bilgileri</h3>
+                        <div class="form-group">
+                            <label for="cardName">Kart Sahibinin Adı *</label>
+                            <input type="text" id="cardName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cardNumber">Kart Numarası *</label>
+                            <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="expiry">Son Kullanma Tarihi *</label>
+                                <input type="text" id="expiry" placeholder="MM/YY" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="cvv">CVV *</label>
+                                <input type="text" id="cvv" placeholder="123" required>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sipariş Özeti -->
+                <div class="order-summary" id="order-summary">
+                    <!-- JavaScript tarafından doldurulacak -->
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h4>İletişim</h4>
+                    <p>Tel: 0212 XXX XX XX</p>
+                    <p>Email: info@petshop.com</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Hızlı Linkler</h4>
+                    <ul>
+                        <li><a href="about.html">Hakkımızda</a></li>
+                        <li><a href="contact.html">İletişim</a></li>
+                        <li><a href="#">Gizlilik Politikası</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Ödeme Yöntemleri</h4>
+                    <p>Kredi Kartı, Banka Transferi, Hozpay</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Sosyal Medya</h4>
+                    <p>Facebook | Instagram | Twitter</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 PetShop. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartCount();
+            displayOrderSummary();
+            setupPaymentMethodListeners();
+        });
+
+        function displayOrderSummary() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const orderSummary = document.getElementById('order-summary');
+
+            if (cart.length === 0) {
+                window.location.href = 'cart.html';
+                return;
+            }
+
+            let subtotal = 0;
+            let summaryHTML = '<h3>Sipariş Özeti</h3>';
+
+            cart.forEach(item => {
+                subtotal += item.price * item.quantity;
+                summaryHTML += `
+                    <div style="margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid #eee;">
+                        <div style="display: flex; justify-content: space-between;">
+                            <span>${item.name}</span>
+                            <span>₺${(item.price * item.quantity).toFixed(2)}</span>
+                        </div>
+                        <small style="color: #999;">Miktar: ${item.quantity}</small>
+                    </div>
+                `;
+            });
+
+            const shipping = 50;
+            const tax = subtotal * 0.08;
+            const total = subtotal + shipping + tax;
+
+            summaryHTML += `
+                <div class="summary-row">
+                    <span>Ürün Toplamı:</span>
+                    <span>₺${subtotal.toFixed(2)}</span>
+                </div>
+                <div class="summary-row">
+                    <span>Kargo:</span>
+                    <span>₺${shipping.toFixed(2)}</span>
+                </div>
+                <div class="summary-row">
+                    <span>Vergi (%8):</span>
+                    <span>₺${tax.toFixed(2)}</span>
+                </div>
+                <div class="summary-row">
+                    <span>Toplam:</span>
+                    <span>₺${total.toFixed(2)}</span>
+                </div>
+                <button type="submit" form="checkout-form" class="submit-btn">Siparişi Onayla</button>
+            `;
+
+            orderSummary.innerHTML = summaryHTML;
+
+            // Form ID'si ekle
+            document.querySelector('form').id = 'checkout-form';
+        }
+
+        function setupPaymentMethodListeners() {
+            const paymentRadios = document.querySelectorAll('input[name="payment"]');
+            const cardDetails = document.getElementById('card-details');
+
+            paymentRadios.forEach(radio => {
+                radio.addEventListener('change', function() {
+                    // Visual feedback
+                    document.querySelectorAll('.payment-method').forEach(method => {
+                        method.classList.remove('selected');
+                    });
+                    this.closest('.payment-method').classList.add('selected');
+
+                    // Kart alanlarını göster/gizle
+                    if (this.value === 'credit-card') {
+                        cardDetails.style.display = 'block';
+                        document.querySelectorAll('#cardName, #cardNumber, #expiry, #cvv')
+                            .forEach(input => input.required = true);
+                    } else {
+                        cardDetails.style.display = 'none';
+                        document.querySelectorAll('#cardName, #cardNumber, #expiry, #cvv')
+                            .forEach(input => input.required = false);
+                    }
+                });
+            });
+        }
+
+        function submitOrder(event) {
+            event.preventDefault();
+
+            const firstName = document.getElementById('firstName').value;
+            const email = document.getElementById('email').value;
+            const paymentMethod = document.querySelector('input[name="payment"]:checked').value;
+
+            // Sipariş Verilerini Oluştur
+            const order = {
+                id: Date.now(),
+                firstName,
+                email,
+                paymentMethod,
+                items: JSON.parse(localStorage.getItem('cart')),
+                createdAt: new Date().toLocaleDateString('tr-TR')
+            };
+
+            // Siparişi Kaydet
+            localStorage.setItem('lastOrder', JSON.stringify(order));
+
+            // Sepeti Temizle
+            localStorage.removeItem('cart');
+
+            // Başarı Mesajı ve Yönlendirme
+            alert('Siparişiniz başarıyla alındı! Tarafımızdan kısa sürede sizinle iletişim kuracağız.');
+            window.location.href = '../index.html';
+        }
+    </script>
+</body>
+</html>

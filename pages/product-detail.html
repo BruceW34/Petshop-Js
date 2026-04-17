@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ürün Detayı - PetShop</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .product-detail-section {
+            padding: 40px 20px;
+            background-color: white;
+        }
+
+        .product-detail-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .product-detail-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #e0e0e0, #f5f5f5);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8rem;
+        }
+
+        .product-detail-info h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+
+        .product-detail-rating {
+            color: #FFC107;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .product-detail-price {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .product-detail-original-price {
+            text-decoration: line-through;
+            color: var(--gray-color);
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        .product-detail-description {
+            color: var(--gray-color);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .quantity-selector label {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .quantity-selector input {
+            width: 70px;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        .product-buttons-detail {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .product-buttons-detail button {
+            flex: 1;
+            padding: 15px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-add-cart-detail {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-add-cart-detail:hover {
+            background-color: #E55039;
+        }
+
+        .btn-wishlist {
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-wishlist:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .product-features {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .product-features h3 {
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+
+        .product-features ul {
+            list-style: none;
+        }
+
+        .product-features li {
+            padding: 8px 0;
+            color: var(--gray-color);
+            border-bottom: 1px solid #ddd;
+        }
+
+        .product-features li:last-child {
+            border-bottom: none;
+        }
+
+        .product-features li:before {
+            content: "✓ ";
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .product-detail-container {
+                grid-template-columns: 1fr;
+            }
+
+            .product-detail-info h1 {
+                font-size: 1.8rem;
+            }
+
+            .product-detail-price {
+                font-size: 1.5rem;
+            }
+
+            .product-buttons-detail {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header/Navbar -->
+    <header class="header">
+        <div class="container">
+            <div class="navbar">
+                <div class="logo">
+                    <h1>🐾 PetShop</h1>
+                </div>
+                <nav class="menu">
+                    <a href="../index.html">Ana Sayfa</a>
+                    <a href="products.html">Ürünler</a>
+                    <a href="about.html">Hakkımızda</a>
+                    <a href="contact.html">İletişim</a>
+                </nav>
+                <div class="cart-icon">
+                    <a href="cart.html">🛒 Sepet (<span id="cart-count">0</span>)</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Product Detail Section -->
+    <section class="product-detail-section">
+        <div class="product-detail-container" id="product-detail">
+            <!-- JavaScript tarafından doldurulacak -->
+        </div>
+    </section>
+
+    <!-- Related Products -->
+    <section class="featured">
+        <div class="container">
+            <h2>İlgili Ürünler</h2>
+            <div class="products-grid" id="related-products">
+                <!-- JavaScript tarafından doldurulacak -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h4>İletişim</h4>
+                    <p>Tel: 0212 XXX XX XX</p>
+                    <p>Email: info@petshop.com</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Hızlı Linkler</h4>
+                    <ul>
+                        <li><a href="about.html">Hakkımızda</a></li>
+                        <li><a href="contact.html">İletişim</a></li>
+                        <li><a href="#">Gizlilik Politikası</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Ödeme Yöntemleri</h4>
+                    <p>Kredi Kartı, Banka Transferi, Hozpay</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Sosyal Medya</h4>
+                    <p>Facebook | Instagram | Twitter</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 PetShop. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartCount();
+            displayProductDetail();
+        });
+
+        function displayProductDetail() {
+            const product = JSON.parse(localStorage.getItem('selectedProduct'));
+            
+            if (!product) {
+                window.location.href = 'products.html';
+                return;
+            }
+
+            const detailContainer = document.getElementById('product-detail');
+            detailContainer.innerHTML = `
+                <div class="product-detail-image">${product.image}</div>
+                <div class="product-detail-info">
+                    <h1>${product.name}</h1>
+                    <div class="product-detail-rating">
+                        ⭐ ${product.rating} (${product.reviews} yorum)
+                    </div>
+                    <div class="product-detail-price">₺${product.price.toFixed(2)}</div>
+                    <div class="product-detail-original-price">₺${product.originalPrice.toFixed(2)}</div>
+                    <p class="product-detail-description">${product.description}</p>
+
+                    <div class="product-features">
+                        <h3>Özellikler</h3>
+                        <ul>
+                            <li>Yüksek kalite malzeme</li>
+                            <li>Uygun fiyat</li>
+                            <li>Hızlı kargo</li>
+                            <li>Müşteri memnuniyeti garantisı</li>
+                            <li>24/7 müşteri hizmetleri</li>
+                        </ul>
+                    </div>
+
+                    <div class="quantity-selector">
+                        <label for="quantity">Miktar:</label>
+                        <input type="number" id="quantity" value="1" min="1" max="100">
+                    </div>
+
+                    <div class="product-buttons-detail">
+                        <button class="btn-add-cart-detail" onclick="addToCartDetail(${product.id})">
+                            Sepete Ekle
+                        </button>
+                        <button class="btn-wishlist" onclick="addToWishlist('${product.name}')">
+                            ❤️ İstek Listesine Ekle
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            // İlgili Ürünleri Göster
+            const relatedProducts = allProducts.filter(p => 
+                p.category === product.category && p.id !== product.id
+            );
+            displayProducts(relatedProducts, document.getElementById('related-products'));
+        }
+
+        function addToCartDetail(productId) {
+            const quantity = parseInt(document.getElementById('quantity').value) || 1;
+            const product = allProducts.find(p => p.id === productId);
+
+            for (let i = 0; i < quantity; i++) {
+                addToCart(productId);
+            }
+        }
+
+        function addToWishlist(productName) {
+            showNotification(`${productName} istek listesine eklendi!`);
+        }
+    </script>
+</body>
+</html>
